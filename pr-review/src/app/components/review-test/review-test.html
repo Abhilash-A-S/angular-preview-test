@@ -1,0 +1,62 @@
+<h1>{{ title }}</h1>
+
+<p>User ID: {{ userId }}</p>
+
+<p>Count: {{ count() }}</p>
+
+<p>Profile: {{ profile().name }}</p>
+
+<button (click)="loadUser()">Load User</button>
+
+<button (click)="loadUserWithoutErrorHandler()">
+  Load Without Error Handler
+</button>
+
+<button (click)="unsafeDomManipulation()">
+  Unsafe DOM
+</button>
+
+<button (click)="mutateSignalState()">
+  Mutate State
+</button>
+
+<button (click)="triggerDebugger()">
+  Debug
+</button>
+
+<button (click)="createTimer()">
+  Start Timer
+</button>
+
+<button (click)="attachListener()">
+  Attach Listener
+</button>
+
+<button (click)="save()">
+  Save
+</button>
+
+<div
+  id="unsafe-target"
+  #unsafeBox
+></div>
+
+<!-- Angular old syntax -->
+<div *ngIf="userId > 0">
+  Active user
+</div>
+
+<ul>
+  <li *ngFor="let item of [1, 2, 3]">
+    {{ item }}
+  </li>
+</ul>
+
+<!-- Angular new control flow -->
+@if (userId > 0) {
+  <p>User is active</p>
+}
+
+@for (item of [1, 2, 3]; track item) {
+  <span>{{ item }}</span>
+}
